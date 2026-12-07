@@ -1,103 +1,126 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CareerCompass: Student Career Roadmap Planner</title>
-<meta name="claude:search" content="CareerCompass is a six-screen planner for first-year engineering students. Pick an interest, list skills, get a semester roadmap, beginner projects, a progress tracker and dated resources. Looks like a simple mobile checklist app.">
+<meta name="description" content="A career roadmap planner for first-year engineering students. Design Thinking-I project by Group 5, NIET Greater Noida.">
 <style>
 :root{--bg:#f5f3ee;--card:#fff;--tx:#14213d;--mut:#5c667a;--ac:#0b7a75;--ac2:#fca311;--bd:#d8d4c8}
 @media(prefers-color-scheme:dark){:root{--bg:#0f1b2d;--card:#1b2b45;--tx:#f5f3ee;--mut:#aab4c6;--ac:#2ec4b6;--bd:#33466a}}
 *{box-sizing:border-box}body{margin:0;font:16px/1.45 system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--tx)}
-header{padding:18px 16px 8px;max-width:760px;margin:auto}h1{margin:0;font-size:24px}header p{margin:2px 0 0;color:var(--mut);font-size:14px}
-nav{display:flex;gap:6px;overflow-x:auto;padding:8px 16px;max-width:760px;margin:auto}
-nav button{flex:none;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:20px;padding:8px 12px;font:inherit;font-size:13px;cursor:pointer}
-nav button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
-main{max-width:760px;margin:auto;padding:8px 16px 40px}
+header,nav,main,footer{max-width:760px;margin:auto}header{padding:18px 16px 8px}h1{margin:0;font-size:24px}header p{margin:2px 0 0;color:var(--mut);font-size:14px}
+nav{display:flex;gap:6px;overflow-x:auto;padding:8px 16px}
+nav a{flex:none;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:20px;padding:8px 12px;font-size:13px;text-decoration:none}
+nav a.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+main{padding:8px 16px 30px}a{color:var(--ac)}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin:10px 0}
 h2{font-size:20px;margin:6px 0}h3{margin:0 0 4px;font-size:16px}.mut{color:var(--mut);font-size:14px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .opt{border:2px solid var(--bd);background:var(--card);color:var(--tx);border-radius:12px;padding:14px 8px;font:inherit;font-weight:600;cursor:pointer}
 .opt.on{border-color:var(--ac);background:var(--ac);color:#fff}
-select{font:inherit;padding:8px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx);width:100%}
-label.row{display:flex;gap:10px;align-items:center;padding:6px 0}input[type=checkbox]{width:20px;height:20px;accent-color:var(--ac)}
+select,input[type=text]{font:inherit;padding:8px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx);width:100%;margin-bottom:6px}
+label.row{display:flex;gap:10px;align-items:center;padding:5px 0}input[type=checkbox]{width:20px;height:20px;accent-color:var(--ac)}
 .tag{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:2px 7px;margin-right:6px;color:#fff}
-.H{background:#c0392b}.M{background:#d68910}.L{background:#2e8b3a}
-.bar{height:14px;border-radius:7px;background:var(--bd);overflow:hidden}.bar i{display:block;height:100%;background:var(--ac);transition:width .3s}
-.go{background:var(--ac2);color:#14213d;border:0;border-radius:10px;padding:12px 16px;font:inherit;font-weight:700;cursor:pointer;margin-top:8px}
+.H{background:#c0392b}.M{background:#a86a08}.L{background:#2e7d34}
+.bar{height:14px;border-radius:7px;background:var(--bd);overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}
+.go{display:inline-block;background:var(--ac2);color:#14213d;border:0;border-radius:10px;padding:11px 15px;font:inherit;font-weight:700;cursor:pointer;margin:8px 6px 0 0;text-decoration:none}
 .go.s{background:var(--card);color:var(--tx);border:1px solid var(--bd)}
-.nx{border-left:5px solid var(--ac2)}.dn{opacity:.55;text-decoration:line-through}
-details{margin:10px 0}summary{cursor:pointer;font-weight:600}footer{max-width:760px;margin:auto;padding:0 16px 30px;color:var(--mut);font-size:13px}
+.nx{border-left:5px solid var(--ac2)}.dn{opacity:.6;text-decoration:line-through}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid var(--bd);padding:5px;text-align:left}
+footer{padding:0 16px 30px;color:var(--mut);font-size:13px}
+@media print{:root{--bg:#fff;--card:#fff;--tx:#000;--mut:#333;--bd:#999}nav,.go,footer{display:none!important}.card{break-inside:avoid}@page{size:A4;margin:14mm}}
 </style></head><body>
 <header><h1>CareerCompass</h1><p>Student Career Roadmap Planner &middot; one place for your next career steps</p></header>
-<nav id="nav"></nav><main id="app"></main>
-<footer>These are suggestions, not guarantees. Your plan is saved only in this browser. A low-fidelity prototype by Group 5, Design Thinking-I.</footer>
+<nav id="nav" aria-label="Screens"></nav><main id="app"><noscript>This planner needs JavaScript.</noscript></main>
+<footer>These are suggestions, not guarantees. Your plan is saved only in this browser. Digital demo of the Group 5 prototype, Design Thinking-I.</footer>
 <script>
-var CHECKED="Dec 2026";
+var CHECKED=""; /* after opening every resource link, write the date here, e.g. "8 Dec 2026" */
+var PPS="Programming for Problem Solving",MA="Engineering Mathematics",PH="Semiconductor Physics",DT="Design Thinking-I",SS="Self-study";
+/* goal: [text, hours per week, priority, linked subject]; project: [name, aim, skills, before you start, level, time]; resource: [name, url, topic, why] */
+var PY=["Python official tutorial","https://docs.python.org/3/tutorial/","Python","Written by the language's own maintainers"],
+CS=["CS50x","https://cs50.harvard.edu/x/","Programming","University introductory course, free to study"],
+NP=["NPTEL","https://nptel.ac.in","Core subjects","Lectures from Indian institutes"];
 var D={
-sw:{n:"Software Development",sk:["Programming logic","Python","Git","Problem solving","HTML/CSS"],
-g:[["Learn programming logic with one language (Python)",8,"H"],["Learn Git basics",3,"H"],["Build one small project",8,"M"],["Practise easy problems (basic DSA)",5,"M"],["Explore web or app basics",4,"L"]],
-p:[["Personal portfolio page","HTML, CSS","Easy"],["To-do list app","Python","Easy"],["Quiz game","Python","Medium"]],
-r:[["Python official tutorial","docs.python.org","Beginner-friendly language basics"],["Pro Git book","git-scm.com/book","Free guide to Git"],["CS50 intro course","cs50.harvard.edu","Programming fundamentals"]]},
-ai:{n:"AI / ML",sk:["Python","Linear algebra","Statistics","Data handling","Problem solving"],
-g:[["Learn Python basics",8,"H"],["Revise maths: vectors, matrices, probability",6,"H"],["Learn to handle data with a library",5,"M"],["Build a small prediction project",8,"M"],["Read about ML in simple terms",3,"L"]],
-p:[["House price predictor","Python, data","Medium"],["Spam message checker","Python","Medium"],["Simple chatbot (rules)","Python","Easy"]],
-r:[["Kaggle Learn","kaggle.com/learn","Short free beginner courses"],["Python official tutorial","docs.python.org","Language basics"],["Khan Academy maths","khanacademy.org","Maths refresher"]]},
-cy:{n:"Cybersecurity",sk:["Linux","Networking","Programming basics","Problem solving","Security basics"],
-g:[["Learn Linux basics",6,"H"],["Learn networking basics",6,"H"],["Learn programming fundamentals (Python or C)",8,"M"],["Try beginner practice labs",5,"M"],["Read about security basics",3,"L"]],
-p:[["Password strength checker","Python","Easy"],["Simple port scanner (own network only)","Python, networking","Medium"],["Notes on a beginner CTF","Linux","Easy"]],
-r:[["OverTheWire Bandit","overthewire.org","Beginner Linux game"],["Cisco networking intro","netacad.com","Networking basics"],["Linux Journey","linuxjourney.com","Linux basics"]]},
-ds:{n:"Data Science",sk:["Python","Statistics","Spreadsheets","Data cleaning","Visualisation"],
-g:[["Learn Python basics",8,"H"],["Learn statistics basics",6,"H"],["Practise spreadsheets and data cleaning",5,"M"],["Visualise a small dataset",6,"M"],["Link your maths subject to data science",3,"L"]],
-p:[["Class marks analysis (sample data)","Spreadsheet","Easy"],["Chart a public dataset","Python","Medium"],["Simple survey dashboard","Spreadsheet","Easy"]],
-r:[["Kaggle Learn","kaggle.com/learn","Free data courses"],["Khan Academy statistics","khanacademy.org","Statistics basics"],["Python official tutorial","docs.python.org","Language basics"]]},
-co:{n:"Core (ECE / Mechanical)",sk:["Circuit basics","Maths","C programming","Lab skills","Git"],
-g:[["Strengthen core subjects (circuits, maths)",8,"H"],["Learn basic C programming",6,"M"],["Try a small microcontroller project",8,"M"],["Read an intro to VLSI and embedded systems",4,"L"],["Learn Git and documentation",3,"L"]],
-p:[["LED blinking circuit","Basic electronics","Easy"],["Temperature display","C, sensor","Medium"],["Simple alarm circuit","Electronics","Easy"]],
-r:[["Arduino getting started","arduino.cc","Beginner hardware basics"],["NPTEL courses","nptel.ac.in","Core subject lectures"],["C tutorial","learn-c.org","C basics"]]},
-ex:{n:"Still Exploring",sk:["Curiosity","Programming logic","Maths basics","Communication","Teamwork"],
-g:[["Try a 1-hour taster of three areas",3,"H"],["Write down what you liked and disliked",1,"H"],["Learn programming logic basics",6,"M"],["Talk to a senior or mentor in two areas",2,"M"],["Choose one area to try for four weeks",1,"L"]],
-p:[["Interest diary","Notes","Easy"],["Mini demo in two areas","Any","Easy"],["Skill comparison sheet","Spreadsheet","Easy"]],
-r:[["CS50 intro course","cs50.harvard.edu","Taster of computing"],["NPTEL courses","nptel.ac.in","Try different branches"],["Ask your faculty mentor","College","Personal guidance"]]}};
-var GL={"DSA":"Data Structures and Algorithms","Git":"Tool to save versions of your code","CTF":"Capture the Flag: security practice games","VLSI":"Designing computer chips","ML":"Machine Learning","Embedded":"Computers built into devices"};
-var T=["1 Interests","2 Skills","3 Roadmap","4 Projects","5 Progress","6 Resources"],tab=0,S={i:"",c:"Medium",h:"6",k:{},w:{},st:{}};
-try{var z=localStorage.getItem("cc2");if(z)S=JSON.parse(z)}catch(e){}
-function save(){try{localStorage.setItem("cc2",JSON.stringify(S))}catch(e){}}
-function cur(){return D[S.i]}
-function go(n){tab=n;draw()}
-function pick(k){if(S.i!==k){S.i=k;S.k={};S.w={};S.st={}}save();draw()}
-function tg(o,k){o[k]=!o[k];save();draw()}
-function setst(k,v){S.st[k]=v;save();draw()}
-function pct(){var d=cur();if(!d)return 0;var n=0;d.g.forEach(function(g,i){var s=S.st[i];n+=s=="d"?1:s=="p"?.5:0});return Math.round(n/d.g.length*100)}
-function gl(){var h="<details class='card'><summary>Glossary: technical terms</summary>";for(var k in GL)h+="<p><b>"+k+"</b>: "+GL[k]+"</p>";return h+"</details>"}
-function need(){return "<div class='card'><h3>Pick an interest first</h3><p class='mut'>Start on screen 1. Not sure? Choose Still Exploring.</p><button class='go' onclick='go(0)'>Go to Interests</button></div>"}
-function draw(){
-var nv="";T.forEach(function(t,i){nv+="<button class='"+(i==tab?"on":"")+"' onclick='go("+i+")'>"+t+"</button>"});document.getElementById("nav").innerHTML=nv;
-var d=cur(),h="";
-if(tab==0){h="<h2>What are you interested in?</h2><p class='mut'>You can change this any time. Choosing one is not a final career decision.</p><div class='grid'>";
-for(var k in D)h+="<button class='opt "+(S.i==k?"on":"")+"' onclick=\"pick('"+k+"')\">"+D[k].n+"</button>";
-h+="</div><div class='card'><h3>How confident are you about this interest?</h3><select onchange='S.c=this.value;save()'>";
-["Low","Medium","High"].forEach(function(v){h+="<option"+(S.c==v?" selected":"")+">"+v+"</option>"});
-h+="</select><h3 style='margin-top:10px'>Hours per week you can spare</h3><select onchange='S.h=this.value;save()'>";
-["3","6","9","12"].forEach(function(v){h+="<option"+(S.h==v?" selected":"")+">"+v+"</option>"});
-h+="</select></div><button class='go' onclick='go(1)'>Next: Skills</button>"}
-else if(!d){h=need()}
-else if(tab==1){h="<h2>Your skills: "+d.n+"</h2><p class='mut'>Tick what you already know, and what you want to learn.</p><div class='card'><h3>Skills I already know</h3>";
-d.sk.forEach(function(s){h+="<label class='row'><input type='checkbox' "+(S.k[s]?"checked":"")+" onchange=\"tg(S.k,'"+s+"')\">"+s+"</label>"});
-h+="</div><div class='card'><h3>Skills I want to learn</h3>";
-d.sk.forEach(function(s){h+="<label class='row'><input type='checkbox' "+(S.w[s]?"checked":"")+" onchange=\"tg(S.w,'"+s+"')\">"+s+"</label>"});
-h+="</div>"+gl()+"<button class='go' onclick='go(2)'>Next: Semester roadmap</button>"}
-else if(tab==2){h="<h2>Your semester roadmap</h2><p class='mut'>"+d.g.length+" goals for about "+S.h+" hours a week. Priority: High = now, Medium = next, Low = explore later.</p>";
-var c=0;d.g.forEach(function(g,i){var dn=S.st[i]=="d",nx=!dn&&c<3;if(nx)c++;
-h+="<div class='card "+(nx?"nx":"")+"'><span class='tag "+g[2]+"'>"+({H:"High",M:"Medium",L:"Low"})[g[2]]+"</span>"+(nx?"<b>Next step</b>":"")+"<p class='"+(dn?"dn":"")+"' style='margin:6px 0 2px'>"+g[0]+"</p><span class='mut'>Estimated time: "+g[1]+" hours</span></div>"});
-h+="<button class='go' onclick='go(3)'>Next: Projects</button>"}
-else if(tab==3){h="<h2>Beginner projects</h2><p class='mut'>Pick one that matches your level.</p>";
-d.p.forEach(function(p){h+="<div class='card'><h3>"+p[0]+"</h3><p class='mut' style='margin:0'>Skills: "+p[1]+" &middot; Difficulty: <b>"+p[2]+"</b></p></div>"});
-h+="<button class='go' onclick='go(4)'>Next: Progress</button>"}
-else if(tab==4){var p=pct();h="<h2>Your progress: "+p+"%</h2><div class='bar'><i style='width:"+p+"%'></i></div>";
-d.g.forEach(function(g,i){h+="<div class='card'><p style='margin:0 0 6px'>"+g[0]+"</p><select onchange='setst("+i+",this.value)'>";
-[["","Not started"],["p","In progress"],["d","Done"]].forEach(function(o){h+="<option value='"+o[0]+"'"+((S.st[i]||"")==o[0]?" selected":"")+">"+o[1]+"</option>"});h+="</select></div>"});
-h+="<button class='go s' onclick=\"if(confirm('Reset your progress?')){S.st={};save();draw()}\">Change plan / reset progress</button> <button class='go' onclick='go(5)'>Next: Resources</button>"}
-else{h="<h2>Trusted starting points</h2><p class='mut'>Beginner resources. Source and date checked are shown so you can judge them.</p>";
-d.r.forEach(function(r){h+="<div class='card'><span class='tag L'>Beginner</span><b>"+r[0]+"</b><p class='mut' style='margin:4px 0 0'>Source: "+r[1]+"<br>Date checked: "+CHECKED+"<br>"+r[2]+"</p></div>"});
-h+="<button class='go s' onclick='go(0)'>Back to start</button>"}
-document.getElementById("app").innerHTML=h;window.scrollTo(0,0)}
-draw();
+sw:{n:"Software Development",sk:["Programming logic","Python or C","Git","Problem solving","HTML and CSS","Debugging","Writing notes"],
+g:[["Practise programming logic with one language",3,"H",PPS],["Set up a code editor and learn Git basics",1.5,"H",PPS],["Build one small project",3,"M",DT],["Solve easy problems (basic DSA)",2,"M",MA],["Explore web or app basics",1.5,"L",SS]],
+p:[["Expense and study time calculator","Total your spending and study hours","C or Python","Variables and loops","Easy","1 week"],["To-do list app","Add, list and remove tasks","Python","Loops and lists","Easy","1-2 weeks"],["Branch and subject quiz (command line)","Ask questions and keep score","C or Python","Functions","Easy","2 weeks"]],
+r:[PY,["Pro Git book","https://git-scm.com/book","Git","Free book hosted by the Git project"],CS]},
+ai:{n:"AI / ML",sk:["Python","Vectors and matrices","Probability","Statistics","Handling data","Charts","Problem solving"],
+g:[["Learn Python basics",3,"H",PPS],["Revise vectors, matrices and probability",2,"H",MA],["Load and clean a small dataset",2,"M",PPS],["Build a small prediction project",3,"M",DT],["Read about ML in simple terms",1.5,"L",SS]],
+p:[["Rule-based chatbot","Reply to a few fixed questions","Python","If-else and loops","Easy","1 week"],["Spam message checker","Sort messages into spam or not","Python","Lists and files","Medium","2 weeks"],["House price estimate","Predict price from sample data","Python, data","Basic statistics","Medium","3 weeks"]],
+r:[["Kaggle Learn","https://www.kaggle.com/learn","ML and data","Short hands-on lessons"],PY,["Khan Academy maths","https://www.khanacademy.org/math","Maths","Refresher with practice questions"]]},
+cy:{n:"Cybersecurity",sk:["Linux commands","Networking","Python or C","Problem solving","Security basics","Safe and legal practice","Writing notes"],
+g:[["Learn Linux basics",2,"H",SS],["Learn programming fundamentals",3,"H",PPS],["Learn networking basics",2,"M",SS],["Try beginner practice labs",2,"M",SS],["Write notes on security ethics",1.5,"L",DT]],
+p:[["Password strength checker","Rate a password and explain why","Python","Strings and loops","Easy","1 week"],["Port checker (your own computer only)","See which ports are open","Python, networking","Networking basics","Medium","2 weeks"],["Beginner CTF notes","Record how you solved early levels","Linux","Basic commands","Easy","2 weeks"]],
+r:[["OverTheWire Bandit","https://overthewire.org/wargames/bandit/","Linux","Level-by-level practice for beginners"],["Cisco Networking Academy","https://www.netacad.com","Networking","Structured courses from a networking vendor"],["Linux Journey","https://labex.io/linuxjourney","Linux","Short lessons and quizzes"]]},
+ds:{n:"Data Science",sk:["Python","Statistics","Spreadsheets","Data cleaning","Charts","Maths basics","Explaining results"],
+g:[["Learn Python basics",3,"H",PPS],["Learn statistics basics",2,"H",MA],["Practise spreadsheets and data cleaning",2,"M",SS],["Chart a small dataset and explain it",2,"M",DT],["Link one maths topic to data science",1.5,"L",MA]],
+p:[["Marks analysis (made-up data)","Find averages and trends","Spreadsheet","Basic formulas","Easy","1 week"],["Survey dashboard","Summarise answers in charts","Spreadsheet","Basic charts","Easy","1-2 weeks"],["Public dataset charts","Answer one question with data","Python","Python basics","Medium","2 weeks"]],
+r:[["Kaggle Learn","https://www.kaggle.com/learn","Data","Short hands-on lessons"],["Khan Academy statistics","https://www.khanacademy.org/math/statistics-probability","Statistics","Practice with feedback"],PY]},
+co:{n:"Core (ECE / Mechanical)",sk:["Circuit or mechanics basics","Maths","C programming","Lab skills","Technical drawing or CAD","Measurement","Documentation"],
+g:[["Strengthen core subject basics",3,"H",PH],["Learn basic C programming",2,"H",PPS],["Keep clear lab records",1.5,"M",PH],["Try a small circuit or CAD project",3,"M",DT],["Read an introduction to embedded systems or VLSI",1.5,"L",SS]],
+p:[["Logic gate truth-table simulator","Print the output of basic logic gates","C or Python","Logic gates","Easy","1 week"],["Temperature display (ECE)","Read a sensor and show the value","C, sensor","Basic circuits and lab safety","Medium","2-3 weeks"],["Simple part drawing (Mechanical)","Model one everyday object","CAD","Drawing basics","Easy","1-2 weeks"]],
+r:[["Arduino Learn","https://docs.arduino.cc/learn/","Hardware","Official beginner documentation"],NP,["Learn-C","https://www.learn-c.org","C","Interactive C practice"]]},
+ex:{n:"Still Exploring",sk:["Curiosity","Programming logic","Maths basics","Communication","Teamwork","Problem solving","Time planning"],
+g:[["Try a short taster of three areas",3,"H",SS],["Write what you liked and disliked",1.5,"H",DT],["Learn programming logic basics",2,"M",PPS],["Talk to a senior or mentor",1.5,"M",DT],["Choose one area to try for four weeks",1.5,"L",SS]],
+p:[["Interest diary","Track what you enjoy","Notes","Nothing","Easy","2 weeks"],["Two-area mini demo","Compare two fields by doing","Any","Taster activity","Easy","2 weeks"],["Skill comparison sheet","List skills each path needs","Spreadsheet","Basic computer use","Easy","1 week"]],
+r:[CS,NP,["Faculty mentor","","Guidance","Knows your branch and syllabus"]]}};
+var GL=[["API","A way for one program to ask another for data or actions"],["CGPA","Cumulative Grade Point Average"],["CLI","Command Line Interface: using a program by typing commands"],["CTF","Capture the Flag: security practice games"],["DSA","Data Structures and Algorithms"],["Embedded system","A computer built into a device"],["Git","A tool that saves versions of your files"],["IDE","An app for writing and running code"],["Linux","A free operating system widely used on servers"],["ML","Machine Learning: programs that learn patterns from data"],["PCB","Printed Circuit Board"],["VLSI","Very Large Scale Integration: designing complex chips"]];
+var T=[["interests","1 Interests"],["skills","2 Skills"],["roadmap","3 Roadmap"],["projects","4 Projects"],["progress","5 Progress"],["resources","6 Resources"],["glossary","Glossary"],["about","About"]];
+var S={i:"",c:"Medium",h:"9",t:{}},tab="interests";
+try{var z=JSON.parse(localStorage.getItem("cc3"));if(z&&z.t)S=z}catch(e){}
+function save(){try{localStorage.setItem("cc3",JSON.stringify(S))}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return"&#"+c.charCodeAt(0)+";"})}
+/* each track keeps its own data, so switching never erases progress */
+function tr(){var k=S.i;if(!S.t[k])S.t[k]={k:{},w:{},g:D[k].g.map(function(g){return{x:g[0],h:g[1],p:g[2],s:g[3],st:""}})};return S.t[k]}
+function next3(){var o={H:0,M:1,L:2};return tr().g.filter(function(g){return g.st!="d"}).sort(function(a,b){return o[a.p]-o[b.p]}).slice(0,3)}
+function btn(h,t,s){return "<a class='go"+(s?" s":"")+"' href='#"+h+"'>"+t+"</a>"}
+function act(a,t,i){return "<button class='go s' data-a='"+a+"'"+(i!=null?" data-i='"+i+"'":"")+">"+t+"</button>"}
+function opts(list,v){return list.map(function(o){return "<option value='"+o[0]+"'"+(o[0]==v?" selected":"")+">"+o[1]+"</option>"}).join("")}
+var V={
+interests:function(){var h="<h2>What are you interested in?</h2><p class='mut'>You can change this any time. Each track keeps its own progress.</p><div class='grid'>";
+for(var k in D)h+="<button class='opt "+(S.i==k?"on":"")+"' aria-pressed='"+(S.i==k)+"' data-a='pick' data-i='"+k+"'>"+D[k].n+"</button>";
+return h+"</div><div class='card'><h3>How confident are you?</h3><select data-c='c'>"+opts([["Low","Low"],["Medium","Medium"],["High","High"]],S.c)+"</select><h3>Hours per week you can spare</h3><select data-c='h'>"+opts([["3","3"],["6","6"],["9","9"],["12","12"]],S.h)+"</select></div>"+btn("skills","Next: Skills")},
+skills:function(){var d=D[S.i],t=tr(),h="<h2>Your skills: "+d.n+"</h2>";
+[["k","Skills I already know"],["w","Skills I want to learn"]].forEach(function(l){h+="<div class='card'><h3>"+l[1]+"</h3>";d.sk.forEach(function(s,i){h+="<label class='row'><input type='checkbox' data-c='"+l[0]+"' data-i='"+i+"'"+(t[l[0]][s]?" checked":"")+">"+s+"</label>"});h+="</div>"});
+return h+btn("glossary","Unsure of a word?",1)+btn("roadmap","Next: Roadmap")},
+roadmap:function(){var t=tr(),n=next3(),sum=n.reduce(function(a,g){return a+g.h},0),h="<h2>Semester roadmap: "+D[S.i].n+"</h2><p class='mut'>Next 3 steps need about "+sum+" hours a week. You chose "+esc(S.h)+".</p>";
+if(sum>+S.h)h+="<div class='card nx'>That is more than your time. Start with the first step only.</div>";
+t.g.forEach(function(g,i){var nx=n.indexOf(g)>-1;h+="<div class='card "+(nx?"nx":"")+"'><span class='tag "+g.p+"'>"+({H:"High",M:"Medium",L:"Low"})[g.p]+"</span>"+(nx?"<b>Next step</b>":"")+"<label class='row'><input type='checkbox' data-c='done' data-i='"+i+"'"+(g.st=="d"?" checked":"")+"><span class='"+(g.st=="d"?"dn":"")+"'>"+esc(g.x)+"</span></label><span class='mut'>"+g.h+" hrs/week &middot; Links to: "+g.s+"</span></div>"});
+return h+btn("projects","Next: Projects")+act("print","Print A4 worksheet")+act("csv","Download spreadsheet (CSV)")},
+projects:function(){var h="<h2>Beginner projects</h2><p class='mut'>Pick one that matches your level.</p>";
+D[S.i].p.forEach(function(p){h+="<div class='card'><h3>"+p[0]+"</h3><p style='margin:0 0 4px'>"+p[1]+"</p><span class='mut'>Skills: "+p[2]+"<br>Before you start: "+p[3]+"<br>Difficulty: <b>"+p[4]+"</b> &middot; About "+p[5]+"</span></div>"});
+return h+btn("progress","Next: Progress")},
+progress:function(){var g=tr().g,n=0;g.forEach(function(x){n+=x.st=="d"?1:x.st=="p"?.5:0});var p=g.length?Math.round(n/g.length*100):0,h="<h2>Your progress: "+p+"%</h2><div class='bar'><i style='width:"+p+"%'></i></div><p class='mut'>Monthly check: what worked, what to change? Habits like problem solving and note-writing carry over if you switch tracks.</p>";
+g.forEach(function(x,i){h+="<div class='card'><input type='text' aria-label='Goal text' data-c='text' data-i='"+i+"' value='"+esc(x.x)+"'><select aria-label='Status' data-c='st' data-i='"+i+"'>"+opts([["","Not started"],["p","In progress"],["d","Done"]],x.st)+"</select>"+act("del","Remove",i)+"</div>"});
+return h+(g.length<6?act("add","Add a goal"):"")+act("reset","Reset this track")+btn("resources","Next: Resources")},
+resources:function(){var h="<h2>Starting points</h2><p class='mut'>Check the source and date, and ask a mentor if unsure.</p>";
+D[S.i].r.forEach(function(r){h+="<div class='card'><span class='tag L'>Beginner</span><b>"+r[0]+"</b><p class='mut' style='margin:4px 0 0'>Topic: "+r[2]+"<br>Why: "+r[3]+"<br>"+(r[1]?"Source: <a href='"+r[1]+"' target='_blank' rel='noopener'>"+r[1].replace("https://","")+"</a><br>Date checked: "+(CHECKED||"pending team check"):"Source: your college")+"</p></div>"});
+return h+"<div class='card'><h3>Senior advice</h3><p style='margin:0'>Avoid starting too many things, ignoring fundamentals or copying roadmaps blindly.</p><span class='mut'>Source: one senior student interview (INT-06).</span></div>"+btn("interests","Back to start",1)},
+glossary:function(){return "<h2>Glossary: 12 terms</h2><div class='card'>"+GL.map(function(g){return "<p><b>"+g[0]+"</b>: "+g[1]+"</p>"}).join("")+"</div>"},
+about:function(){return "<h2>About this project</h2><div class='card'><h3>Problem</h3><p>How might we help first-year students plan realistic, curriculum-linked career steps without overwhelming them or forcing an early choice?</p><p class='mut'>SDG 4: Quality Education &middot; SDG 8: Decent Work and Economic Growth</p></div>"
++"<div class='card'><h3>Research</h3><p>Five first-year student interviews, one senior student interview and one campus observation. Themes: too many resources, conflicting advice, unclear starting point and coding-centred advice that does not suit every branch.</p></div>"
++"<div class='card'><h3>Prototype testing</h3><table><tr><th>Round</th><th>Testers</th><th>Found 3 next steps</th><th>Full task</th></tr><tr><td>1 (v1)</td><td>4</td><td>4 of 4</td><td>3 of 4</td></tr><tr><td>2 (v2)</td><td>1</td><td>1 of 1</td><td>1 of 1</td></tr></table><p class='mut'>These results are for the low-fidelity prototype. This web demo has not been user-tested. The sample is small and does not show effects on grades or placements.</p></div>"
++"<div class='card'><h3>Privacy and ethics</h3><p>No sign-in. The planner does not ask for your name or grades. Your plan stays in this browser. No student ranking or comparison.</p></div>"
++"<div class='card'><h3>Team (Group 5)</h3><p>Atul Nishad, Ayush Kumar Dubey, Ayushman Raj, Ayushman Shukla, Ashmit Malik<br><span class='mut'>B.Tech CSE (Twinning), NIET Greater Noida &middot; Faculty: Dr. Manish Kaushik</span></p></div>"}};
+function route(){var a=location.hash.slice(1).split("/");tab=V.hasOwnProperty(a[0])?a[0]:"interests";if(D.hasOwnProperty(a[1]||"")){S.i=a[1];save()}draw();window.scrollTo(0,0)}
+function draw(){document.getElementById("nav").innerHTML=T.map(function(t){return "<a href='#"+t[0]+"'"+(t[0]==tab?" class='on' aria-current='page'":"")+">"+t[1]+"</a>"}).join("");
+var open=["interests","glossary","about"].indexOf(tab)>-1;
+document.getElementById("app").innerHTML=(open||D[S.i])?V[tab]():"<div class='card'><h3>Pick an interest first</h3><p class='mut'>Not sure? Choose Still Exploring.</p>"+btn("interests","Go to Interests")+"</div>"}
+function csv(){var q=function(v){v=String(v);if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};
+var rows=[["Goal","Hours per week","Priority","Linked subject","Status"]].concat(tr().g.map(function(g){return[g.x,g.h,({H:"High",M:"Medium",L:"Low"})[g.p],g.s,({"":"Not started",p:"In progress",d:"Done"})[g.st]]}));
+var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([rows.map(function(r){return r.map(q).join(",")}).join("\r\n")],{type:"text/csv"}));a.download="careercompass-plan.csv";document.body.appendChild(a);a.click();a.remove()}
+document.getElementById("app").addEventListener("click",function(e){var b=e.target.closest("[data-a]");if(!b)return;var a=b.dataset.a,i=b.dataset.i;
+if(a=="print"){window.print();return}if(a=="csv"){csv();return}
+if(a=="pick")S.i=i;
+if(a=="add")tr().g.push({x:"My new goal",h:1.5,p:"M",s:SS,st:""});
+if(a=="del")tr().g.splice(+i,1);
+if(a=="reset"){if(!confirm("Reset goals and skills for this track?"))return;delete S.t[S.i]}
+save();draw()});
+document.getElementById("app").addEventListener("change",function(e){var el=e.target,c=el.dataset.c,i=el.dataset.i;if(!c)return;
+if(c=="c"||c=="h")S[c]=el.value;
+else if(c=="k"||c=="w")tr()[c][D[S.i].sk[i]]=el.checked;
+else if(c=="done")tr().g[i].st=el.checked?"d":"";
+else if(c=="st")tr().g[i].st=el.value;
+else if(c=="text")tr().g[i].x=el.value.trim()||"My goal";
+save();if(c=="done"||c=="st")draw()});
+window.addEventListener("hashchange",route);route();
 </script></body></html>
