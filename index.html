@@ -4,7 +4,6 @@
 <meta name="description" content="A career roadmap planner for first-year engineering students. Design Thinking-I project by Group 5, NIET Greater Noida.">
 <style>
 :root{--bg:#f5f3ee;--card:#fff;--tx:#14213d;--mut:#5c667a;--ac:#0b7a75;--ac2:#fca311;--bd:#d8d4c8}
-@media(prefers-color-scheme:dark){:root{--bg:#0f1b2d;--card:#1b2b45;--tx:#f5f3ee;--mut:#aab4c6;--ac:#2ec4b6;--bd:#33466a}}
 *{box-sizing:border-box}body{margin:0;font:16px/1.45 system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--tx)}
 header,nav,main,footer{max-width:760px;margin:auto}header{padding:18px 16px 8px}h1{margin:0;font-size:24px}header p{margin:2px 0 0;color:var(--mut);font-size:14px}
 nav{display:flex;gap:6px;overflow-x:auto;padding:8px 16px}
@@ -27,8 +26,37 @@ label.row{display:flex;gap:10px;align-items:center;padding:5px 0}input[type=chec
 table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid var(--bd);padding:5px;text-align:left}
 footer{padding:0 16px 30px;color:var(--mut);font-size:13px}
 @media print{:root{--bg:#fff;--card:#fff;--tx:#000;--mut:#333;--bd:#999}nav,.go,footer{display:none!important}.card{break-inside:avoid}@page{size:A4;margin:14mm}}
+
+/* refined minimal */
+:root{--bg:#f7f5f0;--card:#fffefb;--tx:#1c1b19;--mut:#6f6b63;--ac:#1c1b19;--ac2:#b4532a;--bd:#e4dfd4;--serif:"Iowan Old Style","Palatino Linotype","Noto Serif",Georgia,serif}
+body{background:var(--bg);color:var(--tx);line-height:1.55;-webkit-font-smoothing:antialiased}
+header{padding:34px 22px 10px}.kicker{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ac2);font-weight:700;margin:0 0 8px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.01em}h1{font-size:36px;line-height:1.1}header p{font-size:14px}header .kicker{color:var(--ac2);font-size:11px;margin:0 0 8px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--bd);gap:22px;padding:0 22px;scrollbar-width:none}
+nav a{border:0;border-bottom:2px solid transparent;background:none;border-radius:0;padding:14px 0 11px;color:var(--mut)}
+nav a.on{background:none;color:var(--tx);border-bottom-color:var(--tx);font-weight:700}
+main{padding:20px 22px 36px}h2{font-size:26px;line-height:1.25;margin:4px 0 8px}h3{font-size:18px}
+.card{border-radius:12px;padding:18px;margin:14px 0;box-shadow:0 1px 2px #1c1b190a,0 8px 24px #1c1b190a}
+.grid{gap:12px;margin-top:18px}
+.opt{border:1px solid var(--bd);border-radius:12px;text-align:left;padding:16px 14px;min-height:112px;font-family:var(--serif);font-size:17px;line-height:1.3;display:flex;flex-direction:column;justify-content:space-between;transition:background .2s,transform .15s}
+.opt .no{font:600 11px system-ui,sans-serif;letter-spacing:.12em;color:var(--ac2);margin-bottom:14px}.opt:active{transform:scale(.98)}
+.opt.on{background:var(--tx);border-color:var(--tx);color:var(--bg)}.opt.on .no{color:var(--bg)}
+select,input[type=text]{background:var(--bg);border-radius:8px;padding:10px}
+.go{background:var(--tx);color:var(--bg);border-radius:999px;padding:12px 22px;font-size:14px;margin-top:12px}.go.s{background:transparent;color:var(--tx);border:1px solid var(--tx)}
+.nx{border-left:3px solid var(--ac2)}.tag{background:none;border:1px solid currentColor;border-radius:999px;padding:1px 9px;font-weight:600}
+.tag.H{color:#a8321f}.tag.M{color:#8a5a00}.tag.L{color:#2f6b3a}
+.bar{height:6px;margin:12px 0}a{color:var(--ac2)}footer{padding:18px 22px 36px;border-top:1px solid var(--bd)}
+:focus-visible{outline:2px solid var(--ac2);outline-offset:3px}
+@media print{:root{--bg:#fff;--card:#fff;--tx:#000;--mut:#333;--bd:#999}.card{box-shadow:none}header{padding:0}}
+
+/* illustrations and background */
+body{background:var(--bg) url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27320%27%20height%3D%27320%27%20fill%3D%27none%27%20stroke%3D%27%23b4532a%27%20stroke-opacity%3D%27.13%27%3E%3Cpath%20d%3D%27M-20%2030%20C%2060%20-10%2C%20120%2070%2C%20180%2030%20S%20280%200%2C%20340%2030%27/%3E%3Cpath%20d%3D%27M-20%2076%20C%2060%2036%2C%20120%20116%2C%20180%2076%20S%20280%2046%2C%20340%2076%27/%3E%3Cpath%20d%3D%27M-20%20122%20C%2060%2082%2C%20120%20162%2C%20180%20122%20S%20280%2092%2C%20340%20122%27/%3E%3Cpath%20d%3D%27M-20%20168%20C%2060%20128%2C%20120%20208%2C%20180%20168%20S%20280%20138%2C%20340%20168%27/%3E%3Cpath%20d%3D%27M-20%20214%20C%2060%20174%2C%20120%20254%2C%20180%20214%20S%20280%20184%2C%20340%20214%27/%3E%3Cpath%20d%3D%27M-20%20260%20C%2060%20220%2C%20120%20300%2C%20180%20260%20S%20280%20230%2C%20340%20260%27/%3E%3Cpath%20d%3D%27M-20%20306%20C%2060%20266%2C%20120%20346%2C%20180%20306%20S%20280%20276%2C%20340%20306%27/%3E%3C/svg%3E")}
+header{position:relative;overflow:hidden}header>*:not(svg){position:relative}
+.compass{position:absolute;right:-40px;top:-30px;width:130px;height:130px;opacity:.45}
+.art{display:block;width:100%;height:auto;background:#efe8da;border:1px solid var(--bd);border-radius:16px;margin:0 0 18px}
+@media print{body{background:#fff}.art,.compass{display:none}}
 </style></head><body>
-<header><h1>CareerCompass</h1><p>Student Career Roadmap Planner &middot; one place for your next career steps</p></header>
+<header><svg class="compass" viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke="#1c1b19" stroke-width="1.5"><circle cx="100" cy="100" r="82"/><circle cx="100" cy="100" r="68" stroke-dasharray="2 8"/><path d="M100 8v22M100 170v22M8 100h22M170 100h22"/><path d="M136 64 112 112 88 88Z" fill="#b4532a" stroke="none"/><path d="M64 136 88 88l24 24Z" fill="#1c1b19" stroke="none"/><circle cx="100" cy="100" r="5" fill="#f7f5f0"/></svg><div class="kicker">Group 5 &middot; Design Thinking-I</div><h1>CareerCompass</h1><p>Student Career Roadmap Planner &middot; one place for your next career steps</p></header>
 <nav id="nav" aria-label="Screens"></nav><main id="app"><noscript>This planner needs JavaScript.</noscript></main>
 <footer>These are suggestions, not guarantees. Your plan is saved only in this browser. Digital demo of the Group 5 prototype, Design Thinking-I.</footer>
 <script>
@@ -77,7 +105,7 @@ function act(a,t,i){return "<button class='go s' data-a='"+a+"'"+(i!=null?" data
 function opts(list,v){return list.map(function(o){return "<option value='"+o[0]+"'"+(o[0]==v?" selected":"")+">"+o[1]+"</option>"}).join("")}
 var V={
 interests:function(){var h="<h2>What are you interested in?</h2><p class='mut'>You can change this any time. Each track keeps its own progress.</p><div class='grid'>";
-for(var k in D)h+="<button class='opt "+(S.i==k?"on":"")+"' aria-pressed='"+(S.i==k)+"' data-a='pick' data-i='"+k+"'>"+D[k].n+"</button>";
+var no=0;for(var k in D)h+="<button class='opt "+(S.i==k?"on":"")+"' aria-pressed='"+(S.i==k)+"' data-a='pick' data-i='"+k+"'><span class='no' aria-hidden='true'>0"+(++no)+"</span>"+D[k].n+"</button>";
 return h+"</div><div class='card'><h3>How confident are you?</h3><select data-c='c'>"+opts([["Low","Low"],["Medium","Medium"],["High","High"]],S.c)+"</select><h3>Hours per week you can spare</h3><select data-c='h'>"+opts([["3","3"],["6","6"],["9","9"],["12","12"]],S.h)+"</select></div>"+btn("skills","Next: Skills")},
 skills:function(){var d=D[S.i],t=tr(),h="<h2>Your skills: "+d.n+"</h2>";
 [["k","Skills I already know"],["w","Skills I want to learn"]].forEach(function(l){h+="<div class='card'><h3>"+l[1]+"</h3>";d.sk.forEach(function(s,i){h+="<label class='row'><input type='checkbox' data-c='"+l[0]+"' data-i='"+i+"'"+(t[l[0]][s]?" checked":"")+">"+s+"</label>"});h+="</div>"});
@@ -101,10 +129,26 @@ about:function(){return "<h2>About this project</h2><div class='card'><h3>Proble
 +"<div class='card'><h3>Prototype testing</h3><table><tr><th>Round</th><th>Testers</th><th>Found 3 next steps</th><th>Full task</th></tr><tr><td>1 (v1)</td><td>4</td><td>4 of 4</td><td>3 of 4</td></tr><tr><td>2 (v2)</td><td>1</td><td>1 of 1</td><td>1 of 1</td></tr></table><p class='mut'>These results are for the low-fidelity prototype. This web demo has not been user-tested. The sample is small and does not show effects on grades or placements.</p></div>"
 +"<div class='card'><h3>Privacy and ethics</h3><p>No sign-in. The planner does not ask for your name or grades. Your plan stays in this browser. No student ranking or comparison.</p></div>"
 +"<div class='card'><h3>Team (Group 5)</h3><p>Atul Nishad, Ayush Kumar Dubey, Ayushman Raj, Ayushman Shukla, Ashmit Malik<br><span class='mut'>B.Tech CSE (Twinning), NIET Greater Noida &middot; Faculty: Dr. Manish Kaushik</span></p></div>"}};
+/* original line drawings, one scene per screen */
+var INK="#1c1b19",RUST="#b4532a",SAND="#d9c9a8",PAPER="#fffefb";
+function box(x,y,w,h,f){return "<rect x='"+x+"' y='"+y+"' width='"+w+"' height='"+h+"' rx='6' fill='"+(f||PAPER)+"'/>"}
+function dot(x,y,r,f){return "<circle cx='"+x+"' cy='"+y+"' r='"+r+"' fill='"+(f||PAPER)+"'/>"}
+function line(d,c){return "<path d='"+d+"' fill='none'"+(c?" stroke='"+c+"'":"")+"/>"}
+function flag(x,y){return line("M"+x+" "+y+"v-34")+"<path d='M"+x+" "+(y-34)+"l24 8-24 9z' fill='"+RUST+"'/>"}
+var SC={
+interests:function(){return dot(296,36,20,SAND)+"<path d='M0 140 80 62l46 46 54-72 74 78 36-30 70 56z' fill='"+SAND+"'/>"+line("M30 140C110 128 90 104 150 100S190 70 180 40",RUST)+flag(180,40)+dot(30,134,7,RUST)},
+skills:function(){var h="";[0,1,2].forEach(function(i){var y=24+i*38;h+=box(70,y,220,28)+box(80,y+6,16,16,i<2?RUST:PAPER)+line("M110 "+(y+14)+"h"+(150-i*30));if(i<2)h+=line("M84 "+(y+14)+"l4 4 6-8",PAPER)});return h+dot(324,50,18,SAND)+dot(36,106,14,SAND)},
+roadmap:function(){return line("M24 118C90 150 100 40 180 74S280 130 330 46",RUST)+dot(24,118,10,RUST)+dot(112,80,10)+dot(212,88,10)+dot(282,92,10,SAND)+flag(330,46)},
+projects:function(){return box(62,28,150,96)+line("M62 48h150")+dot(74,38,3,RUST)+dot(86,38,3,SAND)+line("M108 70 90 86l18 16M166 70l18 16-18 16M146 66l-18 40",RUST)+box(236,60,64,64,SAND)+box(252,76,32,32)+line("M246 60V48M268 60V48M290 60V48M246 124v12M268 124v12M290 124v12")},
+progress:function(){var h=line("M40 128h280");[28,46,64,92].forEach(function(v,i){h+=box(62+i*66,128-v,40,v,i==3?RUST:SAND)});return h+line("M60 82 146 66l66-16 72-30",RUST)+dot(284,20,6,RUST)},
+resources:function(){var h=line("M40 128h280");[[70,80,SAND],[98,96,PAPER],[126,70,RUST],[154,88,SAND]].forEach(function(b){h+=box(b[0],128-b[1],24,b[1],b[2])+line("M"+(b[0]+6)+" "+(140-b[1])+"h12")});return h+dot(250,66,32)+line("M273 89l30 30")+line("M236 66h28M236 54h22M236 78h18",RUST)}};
+SC.glossary=SC.resources;SC.about=SC.interests;
+function art(t){return "<svg class='art' viewBox='0 0 360 150' aria-hidden='true' stroke='"+INK+"' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'>"+SC[t]()+"</svg>"}
 function route(){var a=location.hash.slice(1).split("/");tab=V.hasOwnProperty(a[0])?a[0]:"interests";if(D.hasOwnProperty(a[1]||"")){S.i=a[1];save()}draw();window.scrollTo(0,0)}
 function draw(){document.getElementById("nav").innerHTML=T.map(function(t){return "<a href='#"+t[0]+"'"+(t[0]==tab?" class='on' aria-current='page'":"")+">"+t[1]+"</a>"}).join("");
+var on=document.querySelector("#nav .on"),nv=document.getElementById("nav");nv.scrollLeft=on.offsetLeft-nv.offsetLeft-40;
 var open=["interests","glossary","about"].indexOf(tab)>-1;
-document.getElementById("app").innerHTML=(open||D[S.i])?V[tab]():"<div class='card'><h3>Pick an interest first</h3><p class='mut'>Not sure? Choose Still Exploring.</p>"+btn("interests","Go to Interests")+"</div>"}
+document.getElementById("app").innerHTML=art(tab)+((open||D[S.i])?V[tab]():"<div class='card'><h3>Pick an interest first</h3><p class='mut'>Not sure? Choose Still Exploring.</p>"+btn("interests","Go to Interests")+"</div>")}
 function csv(){var q=function(v){v=String(v);if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};
 var rows=[["Goal","Hours per week","Priority","Linked subject","Status"]].concat(tr().g.map(function(g){return[g.x,g.h,({H:"High",M:"Medium",L:"Low"})[g.p],g.s,({"":"Not started",p:"In progress",d:"Done"})[g.st]]}));
 var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([rows.map(function(r){return r.map(q).join(",")}).join("\r\n")],{type:"text/csv"}));a.download="careercompass-plan.csv";document.body.appendChild(a);a.click();a.remove()}
